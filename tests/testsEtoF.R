@@ -231,7 +231,7 @@ local({
 ##     tests/funnymarks.R
 ##
 ## tests involving strange mark values
-## $Revision: 1.7 $ $Date: 2020/04/28 12:58:26 $
+## $Revision: 1.8 $ $Date: 2026/09/18 03:27:21 $
 
 if(ALWAYS) { # depends on locale
 local({
@@ -273,7 +273,7 @@ local({
   print(Y)
   md <- markformat(endoftime)
   
-  ## mark formats
+  ## mark formats and format coercion
   Z <- Y
   marks(Z) <- marks(Z)[1,,drop=FALSE]
   ms <- markformat(solist(cells, redwood))
@@ -283,9 +283,15 @@ local({
   cZ <- coerce.marks.numeric(Z)
   marks(Z) <- data.frame(n=1:npoints(Z),
                          a=factor(sample(letters, npoints(Z), replace=TRUE)))
-  cZ <- coerce.marks.numeric(Z)
+  cnZ <- coerce.marks.numeric(Z)
+  ccZ <- coerce.marks.categorical(Z)
   stopifnot(is.multitype(cells %mark% data.frame(a=factor(1:npoints(cells)))))
-
+  h <- coerce.marks.categorical(amacrine)
+  h <- coerce.marks.categorical(btb)
+  h <- coerce.marks.categorical(longleaf)
+  h <- coerce.marks.categorical(finpines)
+  
+  ## extract only numeric columns of marks
   a <- numeric.columns(finpines)
   b1 <- numeric.columns(amacrine)
   b2 <- coerce.marks.numeric(amacrine)
