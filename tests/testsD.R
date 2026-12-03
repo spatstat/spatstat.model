@@ -65,7 +65,7 @@ reset.spatstat.options()
 #'                    and idw, adaptive.density, intensity
 #'                    and SpatialMedian, SpatialQuantile
 #'
-#'  $Revision: 1.70 $  $Date: 2025/07/27 07:21:08 $
+#'  $Revision: 1.73 $  $Date: 2026/11/18 04:04:28 $
 #'
 
 if(!FULLTEST)
