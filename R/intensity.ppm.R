@@ -3,7 +3,7 @@
 #'
 #'    Intensity and intensity approximations for fitted point process models
 #'
-#'    $Revision: 1.9 $ $Date: 2025/07/31 01:34:15 $
+#'    $Revision: 1.11 $ $Date: 2026/12/03 04:39:43 $
 #'
 #'    Adrian Baddeley with contributions from Frederic Lavancier
 
@@ -113,7 +113,7 @@ LambertW <- local({
       result[ok] <- gsl::lambert_W0(x[ok])
     } else {
       for(i in which(ok))
-        result[i] <- uniroot(yexpyminusx, c(0, x[i]), x=x[i])$root
+        result[i] <- uniroot(yexpyminusx, interval=c(0, x[i]), x=x[i])[["root"]]
     }
     return(result)
   }
@@ -169,7 +169,7 @@ PoisSaddleGeyer <- function(beta, fi, invert=FALSE) {
                                  fpiR2       = fpiR2,
                                  EgamTgivenN = EgamTgivenN,
                                  possN       = possN
-                                 )$root
+                                 )[["root"]]
     }
     #' return result in same format as 'beta'
     lambda <- beta
@@ -248,9 +248,12 @@ PoisSaddleArea <- function(beta, fi, invert=FALSE) {
     for(i in seq_len(nvalues)) {
       beta.i <- betavalues[i]
       ra <- beta.i * etarange
-      lambdavalues[i] <- uniroot(diffapproxArea, ra, beta=beta.i,
-                                 eta=eta, r=R,
-                                 EetaAn=EetaAn)$root
+      lambdavalues[i] <- uniroot(diffapproxArea,
+                                 interval = ra,
+                                 beta   = beta.i,
+                                 eta    = eta,
+                                 r      = R,
+                                 EetaAn = EetaAn)[["root"]]
     }
     #' return result in same format as 'beta'
     lambda <- beta
@@ -381,7 +384,7 @@ DPPSaddlePairwise<-function (beta, fi, invert=FALSE) {
       log(beta) + (1+x*Bhc)*log(1-x*Bhc/(1+x*Bhc)) + 
         (1+x*(G-Bhc)/kappa)*log(1-x*(G-Bhc)/(1+x*(G-Bhc)/kappa)) - log(x)
     }
-    result <- lambda <- uniroot(fun,c(0,2*beta))$root
+    result <- lambda <- uniroot(fun, interval=c(0,2*beta))[["root"]]
   } else {
     #' invert: argument 'beta' was actually 'lambda'
     lambda <- beta

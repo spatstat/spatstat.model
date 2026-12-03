@@ -3,7 +3,7 @@
 #'
 #'  kluster/kox point process models
 #'
-#'  $Revision: 1.248 $ $Date: 2026/06/08 02:16:57 $
+#'  $Revision: 1.250 $ $Date: 2026/12/03 04:29:58 $
 #'
 #'  Copyright (c) 2001-2025 Adrian Baddeley, Rolf Turner, Ege Rubak,
 #'                Abdollah Jalilian and Rasmus Plenge Waagepetersen
@@ -239,7 +239,7 @@ kppm.ppp <- kppm.quad <-
 
 improve.kppm <- local({
 
-  fnc <- function(r, eps, g){ (g(r) - 1)/(g(0) - 1) - eps}
+  fnc <- function(r, thresh, g){ (g(r) - 1)/(g(0) - 1) - thresh}
 
   improve.kppm <- function(object, type=c("quasi", "wclik1", "clik1"),
                            rmax = NULL, eps.rmax = 0.01,
@@ -287,9 +287,10 @@ improve.kppm <- local({
     if (type != "clik1" && is.null(rmax))
       {
         diamwin <- diameter(win)
-        rmax <- if(fnc(diamwin, eps.rmax, gfun) >= 0) diamwin else
-                uniroot(fnc, lower = 0, upper = diameter(win),
-                        eps=eps.rmax, g=gfun)$root
+        threshold <- eps.rmax
+        rmax <- if(fnc(diamwin, threshold, gfun) >= 0) diamwin else
+                uniroot(fnc, lower = 0, upper = diamwin,
+                        thresh = threshold, g = gfun)[["root"]]
         if(verbose)
           splat(paste0("type: ", type, ", ",
                        "dependence range: ", rmax, ", ",
@@ -991,7 +992,7 @@ reach.kppm <- function(x, ..., epsilon) {
   for(a in scal * 2^(0:10)) { if(f(a) < 0) break; }
   if(f(a) > 0) return(Inf)
   ## solve g(r) = 1 + epsilon
-  b <- uniroot(f, c(0, a))$root
+  b <- uniroot(f, interval=c(0, a))[["root"]]
   return(b)
 }
 

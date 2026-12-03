@@ -5,7 +5,7 @@
 #
 #   Original code: Abdollah Jalilian
 #
-#   $Revision: 1.17 $  $Date: 2026/06/30 02:01:58 $
+#   $Revision: 1.19 $  $Date: 2026/12/03 04:12:47 $
 #
 
 vcov.dppm <- vcov.kppm <- function(object, ...,
@@ -71,11 +71,11 @@ vcov.dppm <- vcov.kppm <- function(object, ...,
     } else {
       if(is.null(rmax)){
         diamwin <- diameter(as.owin(U))
-        ## fnc <- get("fnc", envir = environment(improve.kppm))
-        fnc <- function(r, eps, g){ (g(r) - 1)/(g(0) - 1) - eps}
-        rmax <- if(fnc(diamwin, eps.rmax, g) >= 0) diamwin else
+        threshold <- eps.rmax
+        fnc <- function(r, thresh, g){ (g(r) - 1)/(g(0) - 1) - thresh}
+        rmax <- if(fnc(diamwin, threshold, g) >= 0) diamwin else
                   uniroot(fnc, lower = 0, upper = diamwin,
-                          eps=eps.rmax, g=g)$root
+                          thresh = threshold, g=g)[["root"]]
       }
       cp <- there.is.no.try(
         crosspairs(U,U,rmax,what="ijd")

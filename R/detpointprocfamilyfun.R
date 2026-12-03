@@ -1,6 +1,6 @@
 ##    detpointprocfamilyfun.R
 ##
-##    $Revision: 1.9 $   $Date: 2026/07/27 08:04:25 $
+##    $Revision: 1.10 $   $Date: 2026/12/03 04:36:50 $
 ##
 ## This file contains the function `detpointprocfamilyfun'
 ## to define new DPP model family functions
@@ -437,8 +437,13 @@ dppMatern <- detpointprocfamilyfun(
       return(alpha * sqrt(8*nu)) ## range suggested by Haavard Rue et al.
     if(!(is.numeric(bound)&&bound>0&&bound<1))
       stop("Argument bound must be a numeric between 0 and 1.")
-    fun <- function(x) sqrt(1-bound)-2^(1-nu) / gamma(nu) * ((x/alpha)^nu) * besselK(x = x/alpha, nu = nu)
-    return(uniroot(fun, c(sqrt(.Machine$double.eps),1e3*alpha*sqrt(nu)))$root)
+    fun <- function(x) {
+      sqrt(1-bound) -
+        2^(1-nu) / gamma(nu) * ((x/alpha)^nu) * besselK(x = x/alpha, nu = nu)
+    }
+    low <- sqrt(.Machine$double.eps)
+    upp <- 1e3 * alpha * sqrt(nu)
+    return(uniroot(fun, interval=c(low, upp))[["root"]])
   },
   parbounds=function(name, lambda, alpha, nu, d){
     switch(name,

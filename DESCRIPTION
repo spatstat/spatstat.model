@@ -1,6 +1,6 @@
 Package: spatstat.model
-Version: 3.7-2
-Date: 2026-07-27
+Version: 3.7-3
+Date: 2026-12-03
 Title: Parametric Statistical Modelling and Inference for the 'spatstat' Family
 Authors@R: c(person("Adrian", "Baddeley", 
                     role = c("aut", "cre", "cph"),

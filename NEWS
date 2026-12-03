@@ -1,3 +1,9 @@
+        CHANGES IN spatstat.model VERSION 3.7-3
+
+OVERVIEW
+
+    o Internal fixes for compatibility with changes in R-devel.
+
         CHANGES IN spatstat.model VERSION 3.7-2
 
 OVERVIEW
